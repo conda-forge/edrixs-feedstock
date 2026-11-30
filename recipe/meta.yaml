@@ -46,7 +46,8 @@ requirements:
     - numpy >=1.26
     - petsc * complex_*
     - slepc * complex_*
-    - petsc4py
+    # setPreallocationCOO/setValuesCOO need petsc4py >=3.23.5
+    - petsc4py >=3.23.5
     - slepc4py
     - openblas
     - openmpi
