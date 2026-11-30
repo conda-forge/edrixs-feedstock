@@ -1,0 +1,3 @@
+# The upstream build requires NumPy >=2.
+numpy:
+  - 2
