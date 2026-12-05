@@ -1,5 +1,5 @@
 {% set name = "edrixs" %}
-{% set version = "0.3.0" %}
+{% set version = "0.4.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,12 +8,12 @@ package:
 source:
   # url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   url: https://github.com/EDRIXS/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 7607f9dbb69ccc1246e8cc0860cb7daf74501dfc1f41325e639c1143637e9048
+  sha256: 52c79d2c2444b89fb2c57d7dad0d8b7e7d86cf4c862719f20b91fb34151906e3
   patches:
     - cmake-python-development-module.patch
 
 build:
-  number: 1
+  number: 0
   skip: true  # [win or py<310]
   script: CONDA_PREFIX="${PREFIX}" "${PYTHON}" -m pip install . --no-deps --no-build-isolation --ignore-installed -vvv
 
