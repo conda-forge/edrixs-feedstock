@@ -8,3 +8,12 @@ conda_build:
   pkg_format: '2'
 provider:
   osx_arm64: default
+  win_64: azure
+noarch_platforms:
+  - linux_64
+  - osx_64
+  - osx_arm64
+  - win_64
+# Linux uploads the shared noarch package. The macOS and Windows jobs test it.
+azure:
+  upload_packages: false
