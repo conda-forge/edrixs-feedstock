@@ -1,5 +1,5 @@
 {% set name = "edrixs" %}
-{% set version = "0.5.0" %}
+{% set version = "0.6.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 source:
   # url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   url: https://github.com/EDRIXS/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 344e745a15285b42786fbdebaab285f011aa38c6d36cc91e4cbd1c9eb99b0edf
+  sha256: 8ef2516ddedd012372f68c51f200a2db61698b72fd23e3b3f4a2ae27e3f0e923
   patches:
     - cmake-python-development-module.patch
 
