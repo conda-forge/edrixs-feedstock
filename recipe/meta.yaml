@@ -1,69 +1,50 @@
 {% set name = "edrixs" %}
-{% set version = "0.3.0.dev2" %}
+{% set version = "1.0.0.dev1" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  # url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   url: https://github.com/EDRIXS/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 7e6adccc7ddf2aa9a7ff512c244b2c0c0be1b18bc1d95c59b62c9a667e892a74
-  patches:
-    - cmake-python-development-module.patch
+  sha256: 40ccc2f5ab57d0af1f821b49b3ed23dad5c27394a453a3f1d1321e2901dafcd9
 
 build:
   number: 0
-  skip: true  # [win or py<310]
-  script: CONDA_PREFIX="${PREFIX}" "${PYTHON}" -m pip install . --no-deps --no-build-isolation --ignore-installed -vvv
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
 
 requirements:
-  build:
-    - make
-    - cmake
-    - {{ stdlib('c') }}
-    - {{ compiler('fortran') }}
-    - {{ compiler('c') }}
-    - {{ compiler('cxx') }}
   host:
-    - python
+    - python {{ python_min }}
     - pip
-    - arpack * mpi_openmpi_*
-    - libblas * *openblas
-    - numpy
-    - openblas
-    - openmpi
-    - setuptools
-    - wheel
-    - ninja
+    - setuptools >=77
+    - setuptools-scm >=8
   run:
-    - python
-    - libblas * *openblas
-    - libopenblas
+    - python >={{ python_min }}
     - matplotlib-base
-    - mpi4py
+    - mpmath >=1.1,<1.4
     - numba
     - numpy >=1.26
-    - petsc * complex_*
-    - slepc * complex_*
-    - petsc4py
-    - slepc4py
-    - openblas
-    - openmpi
     - scipy
     - sympy
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
+    - pytest
   imports:
     - edrixs
-  files:
-    - example_2_AIM_XAS.py
-    - test_petsc_solver.py
+  source_files:
+    - tests/conftest.py
+    - tests/operator_factories.py
+    - tests/test_atom_data.py
+    - tests/test_scipy_backend.py
   commands:
-    - python test_petsc_solver.py
-    - mpiexec -n 2 python test_petsc_solver.py
-    - python example_2_AIM_XAS.py
-    - mpiexec -n 2 python example_2_AIM_XAS.py
+    - python -m pip check
+    - python -c "import edrixs; assert edrixs.__version__ == '{{ version }}'"
+    - python -m pytest -q tests/test_atom_data.py::test_ni_d9_values_issue_199 tests/test_scipy_backend.py::test_real_spectroscopy_inputs_match_single_level_response
 
 about:
   home: https://github.com/EDRIXS/edrixs

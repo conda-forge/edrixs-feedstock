@@ -1,0 +1,6 @@
+channel_sources:
+- conda-forge
+channel_targets:
+- conda-forge edrixs_dev
+python_min:
+- '3.10'
