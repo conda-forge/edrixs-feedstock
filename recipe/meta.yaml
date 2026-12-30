@@ -8,12 +8,12 @@ package:
 source:
   # url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   url: https://github.com/EDRIXS/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 8ef2516ddedd012372f68c51f200a2db61698b72fd23e3b3f4a2ae27e3f0e923
+  sha256: e47882a3643eac8b81fdba3aaa398546d0fa63f67f2221398a64676cd470ec31
   patches:
     - cmake-python-development-module.patch
 
 build:
-  number: 0
+  number: 1
   skip: true  # [win or py<310]
   script: CONDA_PREFIX="${PREFIX}" "${PYTHON}" -m pip install . --no-deps --no-build-isolation --ignore-installed -vvv
 
